@@ -151,7 +151,7 @@
 const preferDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 var params = new URLSearchParams(window.location.search);
-var doc_url = "https://github.com/WernkeG/GoldbachRelationalBlueprint/blob/main/";
+var doc_url = "https://github.com/";
 
 // From stackoverflow
 /**
@@ -539,7 +539,7 @@ var render_gexf = (gexf) => {
   renderer.on("leaveNode", () => { setHoveredNode(default_hover ? state.defaultNode : undefined); });
   renderer.on("clickNode", ({ node }) => {
     let path = graph.getNodeAttribute(node, 'full_path');
-    window.open(doc_url + path.join('/') + ".html");
+    window.open(doc_url + path.join('/') + ".lean");
   });
 
   setHoveredNode(default_hover ? state.defaultNode : undefined);
