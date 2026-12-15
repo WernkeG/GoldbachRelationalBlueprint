@@ -2,7 +2,7 @@
 
 **Author:** Gerhard Wernke (Bielefeld, Germany)  
 **Preprint & Empirical Data (Zenodo):** [https://doi.org/10.5281/zenodo.23898696](https://doi.org/10.5281/zenodo.23898696)  
-**Interactive Lean 4 Dependency Graph:** [View Live Blueprint Graph](https://github.com/WernkeG/GoldbachRelationalBlueprint/)
+**Interactive Lean 4 Dependency Graph:** [View Live Blueprint Graph](https://wernkeg.github.io/GoldbachRelationalBlueprint/)
 
 ## Overview
 This repository hosts the formal Lean 4 blueprint and
