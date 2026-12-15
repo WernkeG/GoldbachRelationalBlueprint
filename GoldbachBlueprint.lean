@@ -1,3 +1,3 @@
-import GoldbachBlueprint.DiscreteCore
-import GoldbachBlueprint.AnalyticCore
-import GoldbachBlueprint.SplineMonotonicity
+import GoldbachBlueprint.Discrete_Core
+import GoldbachBlueprint.Analytic_Core
+import GoldbachBlueprint.SplineMonotoncity
