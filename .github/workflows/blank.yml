@@ -13,11 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Elan & Lean 4
-        run: curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable
-      - name: Generate Manifest & Build Lean
-        run: $HOME/.elan/bin/lake update && $HOME/.elan/bin/lake exe cache get && $HOME/.elan/bin/lake build
-      - name: Setup Python
+      - name: Setup & Build Lean 4
+        uses: leanprover/lean-action@v1
+      - name: Setup Python        
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -27,4 +25,4 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./blueprint/web 
+          publish_dir: ./blueprint/web
