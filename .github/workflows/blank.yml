@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch Official Mathlib Manifest
-        run: curl -L -o lake-manifest.json https://githubusercontent.com && curl -L -o lean-toolchain https://githubusercontent.com
-      - name: Setup & Build Lean 4
-        uses: leanprover/lean-action@v1
+      - name: Install Elan & Lean 4
+        uses: leanprover/setup-elan@v1
+      - name: Generate Manifest & Build Lean
+        run: lake update && lake exe cache get && lake build
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
