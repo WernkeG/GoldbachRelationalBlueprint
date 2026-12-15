@@ -1,4 +1,4 @@
-ame: Build Lean 4 & Blueprint
+name: Build Lean 4 & Blueprint
 
 on:
   push:
