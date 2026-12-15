@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,5 +15,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Setup Lean & Lake
         uses: leanprover/lean-action@v1
-      - name: Build Blueprint Web
-        uses: PatrickMassot/leanblueprint-action@v1 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install & Build Blueprint
+        run: sudo apt-get update && sudo apt-get install -y graphviz texlive-latex-base texlive-latex-extra texlive-fonts-recommended && pip install leanblueprint && leanblueprint web
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./blueprint/web 
