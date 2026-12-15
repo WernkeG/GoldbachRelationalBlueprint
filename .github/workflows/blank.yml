@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Elan & Lean 4
-        uses: leanprover/setup-elan@v1
+        run: curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable
       - name: Generate Manifest & Build Lean
-        run: lake update && lake exe cache get && lake build
+        run: $HOME/.elan/bin/lake update && $HOME/.elan/bin/lake exe cache get && $HOME/.elan/bin/lake build
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
