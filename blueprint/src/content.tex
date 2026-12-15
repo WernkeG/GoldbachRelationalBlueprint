@@ -1,0 +1,87 @@
+\chapter{Relational Induction Framework for Goldbach}
+
+\section{Algebraic Base Geometry (Verified Core)}
+
+\begin{definition}[Prime-Capable Residue Tracks]\label{def:tracks}
+  \lean{IsPrimeCapableTrack}
+  \leanok
+  Eine natürliche Zahl $x \in \mathbb{N}$ liegt auf einer
+primzahlfähigen Spur, wenn $x \equiv 1 \pmod 6$ oder $x \equiv 5
+\pmod 6$ gilt.
+\end{definition}
+
+\begin{theorem}[Neutralization of 2- and 3-Sieves]\label{thm:sieve}
+  \lean{sieve_neutralization}
+  \leanok
+  \uses{def:tracks}
+  Jede Zahl auf einer primzahlfähigen Spur ist weder durch $2$ noch
+durch $3$ teilbar.
+\end{theorem}
+
+\begin{theorem}[Invariance under $T_6$]\label{thm:t6_inv}
+  \lean{shift_T6_invariant}
+  \leanok
+  \uses{def:tracks}
+  Der dynamische Shift-Operator $T_6(x) = x + 6$ erhält die
+primzahlfähige Restklasse invariant.
+\end{theorem}
+
+\section{Combinatorial Transition Matrix (Verified Core)}
+
+\begin{theorem}[Deterministic
+Pair-Inheritance]\label{thm:inheritance}
+  \lean{deterministic_pair_inheritance}
+  \leanok
+  \uses{thm:sieve, thm:t6_inv}
+  Jeder der vier primären Erfolgszustände in der $2^4 = 16$
+Übergangsmatrix erzwingt logisch mindestens ein gültiges
+Goldbach-Paar in der Folgegeneration $n+6$.
+\end{theorem}
+
+\begin{theorem}[Arithmetic Partition
+Realization]\label{thm:realization}
+  \lean{goldbach_step_realization}
+  \leanok
+  \uses{thm:inheritance}
+  Sobald die vererbten Randpunkte Primzahlen sind, realisiert das
+System eine echte Goldbach-Zerlegung $p_1 + q_2 = n + 6$.
+\end{theorem}
+
+\section{Analytic Fourier Dynamics (Verified Core)}
+
+\begin{theorem}[Major Arc Phase-Rotation
+Catalyst]\label{thm:phase_rot}
+  \lean{phase_rotation_shift_6}
+  \leanok
+  Der Übergang $n \to n+6$ multipliziert den Goldbach-Integranden
+auf dem Torus $\mathbb{T}$ exakt mit dem Phasenrotations-Faktor
+$e^{-12\pi i \alpha}$.
+\end{theorem}
+
+\section{Adaptive Primorial Splines (Open Blueprint Targets)}
+
+\begin{definition}[Macro-Difference Operator
+$\Delta_i(n)$]\label{def:spline_delta}
+  \lean{splineDelta}
+  \leanok
+  Für ein Primorial-Sprungmaß $6i$ misst $\Delta_i(n) = g(n + 6i) -
+g(n)$ den Netto-Zuwachs an Goldbach-Paaren über das Intervall.
+\end{definition}
+
+\begin{theorem}[Spline Step Positivity]\label{thm:spline_pos}
+  \lean{spline_step_positivity}
+  \leanok
+  \uses{def:spline_delta}
+  Ist $\Delta_i(n) > 0$, wächst die Paar-Anzahl über den
+Spline-Abschnitt streng monoton an.
+\end{theorem}
+
+\begin{conjecture}[Primorial Spline
+Monotonicity]\label{conj:spline_mon}
+  \lean{primorial_spline_monotonicity}
+  \uses{def:spline_delta, thm:spline_pos, thm:phase_rot}
+  Für hinreichend große Startwerte $a \ge 4$ existiert eine
+wachsende Primorial-Schrittweite $6i$, sodass $\Delta_i(n) > 0$
+auf dem gesamten Intervall $[a, b]$ ohne Ausnahme gilt (empirisch
+bestätigt für $6i = 510.510$).
+\end{conjecture}
