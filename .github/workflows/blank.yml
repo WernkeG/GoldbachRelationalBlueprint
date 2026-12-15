@@ -1,4 +1,4 @@
-name: Build Lean 4 & Blueprint
+name: Build Lean 4 & Blueprint Graph
 
 on:
   push:
@@ -17,18 +17,10 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build: false
-      - name: Update & Build Lean
-        run: lake update && lake exe cache get && lake build
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install Dependencies
-        run: sudo apt-get update && sudo apt-get install -y graphviz texlive-latex-base texlive-latex-extra texlive-fonts-recommended && pip install leanblueprint plastex
-      - name: Build Blueprint Web
-        run: leanblueprint web && find . -name "index.html"
+      - name: Build Lean & Interactive Dependency Graph
+        run: lake update && lake exe cache get && lake build && mkdir -p web_out && lake exe graph --to GoldbachBlueprint web_out/index.html
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./blueprint/web
+          publish_dir: ./web_out
