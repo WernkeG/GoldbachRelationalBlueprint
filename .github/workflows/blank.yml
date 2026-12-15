@@ -18,7 +18,7 @@ jobs:
         with:
           build: false
       - name: Build Lean & Interactive Dependency Graph
-        run: lake update && lake exe cache get && lake build && mkdir -p web_out && lake exe graph --to GoldbachBlueprint --doc-url https://github.com/WernkeG/GoldbachRelationalBlueprint/ web_out/index.html && sed -i 's/\.html"/\.lean"/g' web_out/index.html
+        run: lake update && lake exe cache get && lake build && mkdir -p web_out && lake exe graph --to GoldbachBlueprint --doc-url https://github.com/WernkeG/GoldbachRelationalBlueprint/blop/main web_out/index.html && sed -i 's/\.html/\.lean/g' web_out/index.html
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
