@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch Official Mathlib Manifest
+        run: curl -L -o lake-manifest.json https://githubusercontent.com && curl -L -o lean-toolchain https://githubusercontent.com
       - name: Setup & Build Lean 4
         uses: leanprover/lean-action@v1
-        with:
-          lake-update: true
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -27,4 +27,4 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./blueprint/web
+          publish_dir: ./blueprint/web 
