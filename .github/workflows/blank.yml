@@ -24,9 +24,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install Dependencies
-        run: sudo apt-get update && sudo apt-get install -y graphviz texlive-latex-base texlive-latex-extra texlive-fonts-recommended && pip install leanblueprint
+        run: sudo apt-get update && sudo apt-get install -y graphviz texlive-latex-base texlive-latex-extra texlive-fonts-recommended && pip install leanblueprint plastex
       - name: Build Blueprint Web
-        run: cd blueprint && leanblueprint web
+        run: leanblueprint web && find . -name "index.html"
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
